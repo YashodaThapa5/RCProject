@@ -6,17 +6,30 @@ import HomePage from './pages/HomePage'
 import { Route, Routes } from 'react-router-dom'
 import RcExperience from './pages/RcExperience'
 import Events from './pages/Events'
+import Login from './pages/LoginPage'
+import NotFoundPage from './pages/NotFoundPage'
+import ProtectedRoute from './utils/ProtectedRoutes'
+import TicketPage from './pages/TicketPage'
+import MainLayout from './utils/MainLayout'
 
 const App = () => {
   return (
     <div>
-      <NavBar />
       <Routes >
-        <Route path='/' element={<HomePage />} />
-        <Route path='/events' element={<Events />} />
-        <Route path='/rc-experience' element={<RcExperience />} />
+        <Route element={<MainLayout />}>
+          <Route path='/' element={<HomePage />} />
+          <Route path='/RcExperience' element={<RcExperience />} />
+          <Route path='/Events' element={<Events />} />
+        </Route>
+        <Route path='/login' element={<Login />} />
+
+         <Route element={<ProtectedRoute />}>
+            <Route path='/TicketPage' element={<TicketPage />} />
+        </Route>
+      
+        {/* error pages */}
+        <Route path='*' element={<NotFoundPage />} />
       </Routes>
-      <Footer />
     </div>
   )
 }

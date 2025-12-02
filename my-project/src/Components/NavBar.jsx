@@ -19,14 +19,15 @@ const NavBar = () => {
         </div>
 
         {/* Login */}
-        <div className="flex items-center gap-2">
+        <Link to='/login' className="flex items-center gap-2 text-sm hover:text-blue-400">
+          <div className="flex items-center gap-2">
           <FaUser />
           <button className="font-semibold px-4 py-1 rounded-md hover:text-gray-300 transition">
             Log In / Sign Up
           </button>
         </div>
+        </Link>
       </div>
-
       {/* ---------- BOTTOM ROW ---------- */}
       <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
 
@@ -45,6 +46,7 @@ const NavBar = () => {
           <Link to='/events' className="hover:text-blue-400">EVENTS</Link>
 
           <Link to='/rc-experience' className="hover:text-blue-400">RC EXPERIENCE</Link>
+
           <a href="#" className="hover:text-blue-400">STORE</a>
 
           {/* More Dropdown */}
@@ -67,9 +69,11 @@ const NavBar = () => {
             <span className="hidden sm:inline">SEARCH</span>
           </div>
 
+          <Link to={"/TicketPage"}>
           <button className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-lg font-semibold transition">
             <FaTicket /> GET TICKETS
           </button>
+          </Link>
 
           {/* Mobile Hamburger */}
           <button className="md:hidden ml-2" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
