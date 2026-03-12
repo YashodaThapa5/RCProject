@@ -28,10 +28,10 @@ const FooterPage = () => {
         <div>
           <h2 className="text-lg font-semibold mb-3">Follow Us</h2>
           <div className="flex space-x-5 mt-2 text-2xl">
-            <a href="#" className="hover:text-gray-400"><FaTiktok /></a>
-            <a href="#" className="hover:text-pink-500"><FaInstagram /></a>
-            <a href="#" className="hover:text-blue-500"><FaFacebook /></a>
-            <a href="#" className="hover:text-red-600"><FaYoutube /></a>
+            <a href="https://www.tiktok.com/@rc_battleground?_r=1&_t=ZS-94ZmvRDOglO" target="_blank" rel="noopener noreferrer" className="hover:text-gray-400"><FaTiktok /></a>
+            <a href="https://www.instagram.com/rc_battleground/" target="_blank" rel="noopener noreferrer" className="hover:text-pink-500"><FaInstagram /></a>
+            <a href="https://www.facebook.com/share/1HJvzzCA6F/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="hover:text-blue-500"><FaFacebook /></a>
+            <a href="https://www.youtube.com/@RCBATTLEGROUND2025" target="_blank" rel="noopener noreferrer" className="hover:text-red-600"><FaYoutube /></a>
           </div>
         </div>
       </div>
