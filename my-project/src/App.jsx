@@ -11,17 +11,21 @@ import NotFoundPage from './pages/NotFoundPage'
 import ProtectedRoute from './utils/ProtectedRoutes'
 import TicketPage from './pages/TicketPage'
 import MainLayout from './utils/MainLayout'
+import RegisterPage from './pages/Register'
+import { Toaster } from 'react-hot-toast'
+
 
 const App = () => {
   return (
     <div>
+      <Toaster />
       <Routes >
         <Route element={<MainLayout />}>
           <Route path='/' element={<HomePage />} />
           <Route path='/RcExperience' element={<RcExperience />} />
           <Route path='/Events' element={<Events />} />
         </Route>
-        <Route path='/login' element={<Login />} />
+        <Route path='/login' element={<RegisterPage />} />
 
          <Route element={<ProtectedRoute />}>
             <Route path='/TicketPage' element={<TicketPage />} />
@@ -30,6 +34,7 @@ const App = () => {
         {/* error pages */}
         <Route path='*' element={<NotFoundPage />} />
       </Routes>
+      
     </div>
   )
 }

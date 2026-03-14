@@ -1,11 +1,20 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { FaLocationDot, FaUser, FaMagnifyingGlass, FaTicket, FaBars, FaChevronDown, FaXmark} from 'react-icons/fa6'
+import { FaLocationDot, FaUser, FaMagnifyingGlass, FaTicket, FaBars, FaChevronDown, FaXmark, FaM} from 'react-icons/fa6'
+import logo from '../assets/logo.jpeg'
+import { set } from 'react-hook-form'
 
 const NavBar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [mobileEventsOpen, setMobileEventsOpen] = useState(false)
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false)
+   
+  const [showInput, setShowInput] = useState(false)
+  const [search, setSearch] = useState("")
+
+  const handleSearchClick = () => {
+    setShowInput(true);
+  };
 
   return (
     <header className="w-full bg-gradient-to-r from-[#001a33] to-black text-white flex flex-col gap-3 p-4">
@@ -32,11 +41,9 @@ const NavBar = () => {
       <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
 
         {/* Logo */}
-        <Link to='/' className="text-3xl font-bold tracking-wide">
-          <div className="text-3xl font-bold tracking-wide">
-          RC BattleGround
-        </div>
-        </Link>
+         <Link to="/" className="flex items-center gap-3">
+           <img src = {logo} alt="RC Battleground" className="h-12"/>
+           </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex gap-8 text-sm font-medium flex-wrap justify-center relative">
@@ -47,7 +54,7 @@ const NavBar = () => {
 
           <Link to='/rc-experience' className="hover:text-blue-400">RC EXPERIENCE</Link>
 
-          <a href="#" className="hover:text-blue-400">STORE</a>
+          {/* <a href="#" className="hover:text-blue-400">STORE</a> */}
 
           {/* More Dropdown */}
           <div className="relative group">
@@ -64,9 +71,22 @@ const NavBar = () => {
 
         {/* Search + Tickets */}
         <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2 cursor-pointer hover:text-blue-400">
-            <FaMagnifyingGlass />
-            <span className="hidden sm:inline">SEARCH</span>
+          <div style={{display: "flex" , alignItems: "center", padding: "20px", color:"white"}}>
+            {!showInput ? (
+              <button onClick={handleSearchClick} 
+              style={{
+                background: "none",border:"none", color: "white", fontSize: "16px", letterSpacing:"2px",cursor:"pointer",display: "flex", alignItems:"center",gap: "8px"
+              }}> 
+              <FaMagnifyingGlass /> SEARCH
+              </button>
+            ) : (
+              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                <FaMagnifyingGlass style={{ cursor: "pointer", fontSize: "18px" }} />
+                <input onChange={e => setSearch(e.target.value)} type="text" placeholder="Search" autoFocus style={{ background: "transparent",border: "none",borderBottom: "2px solid white",color: "white",outline: "none",fontSize: "16px",width: "250px",padding: "5px"
+            }}
+          />
+        </div>
+            )}
           </div>
 
           <Link to={"/TicketPage"}>

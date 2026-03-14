@@ -1,53 +1,48 @@
-import React from 'react'
+import { useQuery } from '@tanstack/react-query';
+import axios from 'axios';
+import React, { useState } from 'react'
 
 const Events = () => {
+
+  const[category, setCategory] = useState("")
+
+  console.log(category)
+
+  // fetching events data from backend
+  const {data} = useQuery({
+    queryKey: ["events"],
+    queryFn: async () => {
+      const response = await axios.get("http://127.0.0.1:8000/admin/events/");
+      return response.data;
+    },
+    onSuccess: (data) => {
+      console.log(data);
+    },
+    onError: (error) => {
+      console.error("Error fetching events:", error);
+    },
+  })
   return (
-    <div className="bg-[#091936] text-black min-h-screen w-full">
-      {/* UPCOMING EVENTS */}
-      <section className=" max-w-7xl mx-auto py-16 px-6">
-        <><h2 className="text-3xl text-white font-bold mb-8">Upcoming Events</h2><div className="grid md:grid-cols-3 gap-8">
-          {/* Card 1 */}
-          <div className="bg-white p-5  rounded-xl border border-gray-800 hover:border-gray-600 transition">
-            <img
-              src="/assets/RedCar.jpeg"
-              alt="Car"
-              className="rounded-lg mb-4" />
-            <h3 className="text-xl font-bold mb-2">RC Drift Battle</h3>
-            <p className="text-gray-400 text-sm mb-4">HomeBattle • Feb 12, 2026</p>
-            <button className="bg-blue-600 px-4 py-2 rounded-lg text-sm hover:bg-blue-700">
-              View Details
-            </button>
-          </div>
+  <div className="container my-20">
+    {/* top */}
+    <div className="flex justify-between items-center">
+      <h2 className="text-3xl font-semibold text-slate-800">Shop</h2>
 
-          {/* Card 2 */}
-          <div className="bg-white p-5 rounded-xl border border-gray-800 hover:border-gray-600 transition">
-            <img
-              src="/assets/Green-trophy.jpeg"
-              alt="trophy"
-              className="rounded-lg mb-4" />
-            <h3 className="text-xl font-bold mb-2">Trophy Rally Race</h3>
-            <p className="text-gray-400 text-sm mb-4">HomeBattle• Feb 20, 2026</p>
-            <button className="bg-blue-600 px-4 py-2 rounded-lg text-sm hover:bg-blue-700">
-              View Details
-            </button>
-          </div>
-
-          {/* Card 3 */}
-          <div className="bg-white p-5 rounded-xl border border-gray-800 hover:border-gray-600 transition">
-            <img
-              src="/assets/Dozer.jpeg"
-              alt="Dozer"
-              className="rounded-lg mb-4" />
-            <h3 className="text-xl font-bold mb-2">Construction Challenge</h3>
-            <p className="text-gray-400 text-sm mb-4">HomeBattle• Feb 25, 2026</p>
-            <button className="bg-blue-600 px-4 py-2 rounded-lg text-sm hover:bg-blue-700">
-              View Details
-            </button>
-          </div>
-        </div></>
-      </section>
+      <div>
+        <label htmlFor="category">Filter By Category:</label>
+        <select onChange={e=>setCategory(e.target.value)} name="category" id="category">
+          <option value="">All</option>
+          {category?.map((cat) => (
+            <option key={cat.id} value={cat.name}>
+              {cat.name}
+            </option>
+          ))}
+        </select>
       </div>
-  )
+    </div>
+  </div>
+);
+  
 }
 
 export default Events
