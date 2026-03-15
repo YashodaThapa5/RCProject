@@ -29,11 +29,18 @@ export const AuthProvider = ({ children }) => {
     localStorage.setItem("accessToken", accessToken);
     localStorage.setItem("refreshToken", refreshToken);
 
-    // Extract role from token
-    const userRole = getUserRole(accessToken);
-    setRole(userRole);
+    // Safely extract role
+    let userRole = null;
 
+    try {
+      userRole = getUserRole(accessToken);
+    } catch (error) {
+      console.error("Role extraction failed:", error);
+    }
+
+    setRole(userRole);
     setIsAuthenticated(true);
+
     if (userData) {
       setUser(userData);
       localStorage.setItem("user", JSON.stringify(userData));

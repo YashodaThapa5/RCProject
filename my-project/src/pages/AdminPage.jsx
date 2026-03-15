@@ -70,7 +70,10 @@ const AdminPage = () => {
               <p className="text-slate-300 mb-6">
                 Manage user accounts, permissions, and roles.
               </p>
-              <button className="w-full bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold transition">
+              <button
+                className="w-full bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold transition"
+                onClick={() => navigate("/admin/users")}
+              >
                 Manage Users
               </button>
             </div>
@@ -81,7 +84,10 @@ const AdminPage = () => {
               <p className="text-slate-300 mb-6">
                 Create, edit, and manage RC events.
               </p>
-              <button className="w-full bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold transition">
+              <button
+                className="w-full bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold transition"
+                onClick={() => navigate("/admin/events")}
+              >
                 Manage Events
               </button>
             </div>
@@ -92,7 +98,10 @@ const AdminPage = () => {
               <p className="text-slate-300 mb-6">
                 View and manage ticket sales and bookings.
               </p>
-              <button className="w-full bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold transition">
+              <button
+                className="w-full bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold transition"
+                onClick={() => navigate("/admin/bookings")}
+              >
                 Manage Tickets
               </button>
             </div>

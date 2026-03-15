@@ -25,10 +25,19 @@ export const decodeToken = (token) => {
  * @returns {string|null} User role or null
  */
 export const getUserRole = (token) => {
-  const decoded = decodeToken(token);
-  return decoded?.role || null;
-};
+  if (!token) return null;
 
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1]));
+
+    return payload.role || payload.user_role || payload.is_staff
+      ? "admin"
+      : "user";
+  } catch (error) {
+    console.error("Token decode error:", error);
+    return null;
+  }
+};
 /**
  * Check if token has admin role
  * @param {string} token - JWT token

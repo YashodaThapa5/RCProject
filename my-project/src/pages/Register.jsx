@@ -22,15 +22,19 @@ const RegisterPage = () => {
       toast.success(response.data.message || "Registration successful!");
       navigate("/login");
     } catch (error) {
-      console.error(error);
-      const errorMessage =
-        error.response?.data?.message ||
-        error.response?.data?.error ||
-        error.message ||
-        "Registration failed. Please try again.";
-      toast.error(errorMessage);
+      const errors = error.response?.data;
+      if (errors) {
+        Object.keys(errors).forEach((key) => {
+          toast.error(errors[key][0]);
+        });
+      } else {
+        toast.error("Registration failed. Please try again.");
+      }
+
+      console.error(errors);
     }
   };
+
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-100">

@@ -10,9 +10,9 @@ import {
   FaBars,
   FaChevronDown,
   FaXmark,
-  FaM,
   FaRightFromBracket,
 } from "react-icons/fa6";
+
 import { useAuth } from "../context/AuthContext";
 import logo from "../assets/logo.svg";
 
@@ -24,34 +24,37 @@ const NavBar = () => {
   const [showInput, setShowInput] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearchResults, setShowSearchResults] = useState(false);
+
+  const [profileOpen, setProfileOpen] = useState(false);
+
   const searchInputRef = useRef(null);
+  const profileRef = useRef(null);
 
   const { isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
 
-  // Fetch slots based on search query
+  // ---------- SEARCH QUERY ----------
   const { data: searchResults = [] } = useQuery({
     queryKey: ["searchSlots", searchQuery],
     queryFn: async () => {
       if (!searchQuery.trim()) return [];
+
       const response = await axios.get("http://127.0.0.1:8000/api/slots/");
+
       const slots = Array.isArray(response.data)
         ? response.data
-        : response.data.results || response.data.data || [];
+        : response.data.results || [];
 
-      // Filter slots based on search query (by title or description)
       return slots.filter(
         (slot) =>
-          (slot.slotTitle &&
-            slot.slotTitle.toLowerCase().includes(searchQuery.toLowerCase())) ||
-          (slot.description &&
-            slot.description.toLowerCase().includes(searchQuery.toLowerCase())),
+          slot.slotTitle?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          slot.description?.toLowerCase().includes(searchQuery.toLowerCase()),
       );
     },
     enabled: searchQuery.trim().length > 0,
   });
 
-  // Close search results when clicking outside
+  // ---------- CLOSE SEARCH ----------
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -59,6 +62,10 @@ const NavBar = () => {
         !searchInputRef.current.contains(event.target)
       ) {
         setShowSearchResults(false);
+      }
+
+      if (profileRef.current && !profileRef.current.contains(event.target)) {
+        setProfileOpen(false);
       }
     };
 
@@ -75,7 +82,7 @@ const NavBar = () => {
     setSearchQuery("");
     setShowInput(false);
     setShowSearchResults(false);
-    // Navigate to slots page or you can add slot ID to URL params
+
     navigate("/slots", { state: { selectedSlot: slot } });
   };
 
@@ -94,43 +101,69 @@ const NavBar = () => {
           <span>KATHMANDU, NEPAL</span>
         </div>
 
-        {/* Login / Logout */}
+        {/* LOGIN OR PROFILE */}
         {isAuthenticated ? (
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-2 text-sm hover:text-blue-400 font-semibold px-4 py-1 rounded-md hover:text-gray-300 transition"
-          >
-            <FaRightFromBracket />
-            Logout
-          </button>
+          <div className="relative" ref={profileRef}>
+            <button
+              onClick={() => setProfileOpen(!profileOpen)}
+              className="flex items-center gap-2 text-sm hover:text-blue-400"
+            >
+              <FaUser />
+              <FaChevronDown />
+            </button>
+
+            {profileOpen && (
+              <div className="absolute right-0 mt-2 w-48 bg-black border border-gray-700 rounded-lg shadow-lg z-50">
+                <Link
+                  to="/profile"
+                  className="block px-4 py-2 hover:bg-gray-800"
+                  onClick={() => setProfileOpen(false)}
+                >
+                  My Profile
+                </Link>
+
+                <Link
+                  to="/my-bookings"
+                  className="block px-4 py-2 hover:bg-gray-800"
+                  onClick={() => setProfileOpen(false)}
+                >
+                  My Bookings
+                </Link>
+
+                <button
+                  onClick={handleLogout}
+                  className="w-full text-left px-4 py-2 hover:bg-gray-800 flex items-center gap-2"
+                >
+                  <FaRightFromBracket />
+                  Logout
+                </button>
+              </div>
+            )}
+          </div>
         ) : (
           <Link
             to="/login"
             className="flex items-center gap-2 text-sm hover:text-blue-400"
           >
-            <div className="flex items-center gap-2">
-              <FaUser />
-              <button className="font-semibold px-4 py-1 rounded-md hover:text-gray-300 transition">
-                Log In / Sign Up
-              </button>
-            </div>
+            <FaUser />
+            <span className="font-semibold">Log In / Sign Up</span>
           </Link>
         )}
       </div>
+
       {/* ---------- BOTTOM ROW ---------- */}
       <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-        {/* Logo */}
+        {/* LOGO */}
         <Link to="/" className="flex items-center gap-3">
           <img src={logo} alt="RC Battleground" className="h-12" />
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex gap-8 text-sm font-medium flex-wrap justify-center relative">
+        {/* DESKTOP NAV */}
+        <nav className="hidden md:flex gap-8 text-sm font-medium">
           <Link to="/" className="hover:text-blue-400">
             HOME
           </Link>
 
-          {/* Events Dropdown */}
           <Link to="/events" className="hover:text-blue-400">
             EVENTS
           </Link>
@@ -139,69 +172,43 @@ const NavBar = () => {
             RC EXPERIENCE
           </Link>
 
-          {/* <a href="#" className="hover:text-blue-400">STORE</a> */}
-
-          {/* More Dropdown */}
+          {/* MORE */}
           <div className="relative group">
-            <button className="flex items-center gap-1 hover:text-blue-400 focus:outline-none">
+            <button className="flex items-center gap-1 hover:text-blue-400">
               MORE <FaChevronDown className="mt-1" />
             </button>
-            <div className="absolute top-full left-0 mt-2 w-48 bg-black text-white rounded shadow-lg opacity-0 invisible group-hover:visible group-hover:opacity-100 transition-all duration-200 z-10">
-              <a href="#" className="block px-4 py-2 hover:bg-gray-800">
+
+            <div className="absolute top-full left-0 mt-2 w-48 bg-black text-white rounded shadow-lg opacity-0 invisible group-hover:visible group-hover:opacity-100 transition-all">
+              <Link to="/about" className="block px-4 py-2 hover:bg-gray-800">
                 About
-              </a>
-              <a href="#" className="block px-4 py-2 hover:bg-gray-800">
+              </Link>
+
+              <Link to="/contact" className="block px-4 py-2 hover:bg-gray-800">
                 Contact
-              </a>
-              <a href="#" className="block px-4 py-2 hover:bg-gray-800">
+              </Link>
+
+              <Link to="/blog" className="block px-4 py-2 hover:bg-gray-800">
                 Blog
-              </a>
+              </Link>
             </div>
           </div>
         </nav>
 
-        {/* Search + Tickets */}
+        {/* SEARCH + TICKETS */}
         <div className="flex items-center gap-4">
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              padding: "20px",
-              color: "white",
-              position: "relative",
-            }}
-            ref={searchInputRef}
-          >
+          {/* SEARCH */}
+          <div ref={searchInputRef} className="relative">
             {!showInput ? (
               <button
                 onClick={handleSearchClick}
-                style={{
-                  background: "none",
-                  border: "none",
-                  color: "white",
-                  fontSize: "16px",
-                  letterSpacing: "2px",
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                }}
+                className="flex items-center gap-2"
               >
                 <FaMagnifyingGlass /> SEARCH
               </button>
             ) : (
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  position: "relative",
-                  width: "100%",
-                }}
-              >
-                <FaMagnifyingGlass
-                  style={{ cursor: "pointer", fontSize: "18px" }}
-                />
+              <div className="flex items-center gap-2">
+                <FaMagnifyingGlass />
+
                 <input
                   type="text"
                   placeholder="Search slots..."
@@ -211,87 +218,28 @@ const NavBar = () => {
                     setSearchQuery(e.target.value);
                     setShowSearchResults(true);
                   }}
-                  onFocus={() => setShowSearchResults(true)}
-                  style={{
-                    background: "transparent",
-                    border: "none",
-                    borderBottom: "2px solid white",
-                    color: "white",
-                    outline: "none",
-                    fontSize: "16px",
-                    width: "250px",
-                    padding: "5px",
-                  }}
+                  className="bg-transparent border-b border-white outline-none"
                 />
 
-                {/* Search Results Dropdown */}
-                {showSearchResults && searchQuery.trim() && (
-                  <div
-                    style={{
-                      position: "absolute",
-                      top: "100%",
-                      left: 0,
-                      right: 0,
-                      backgroundColor: "#1a1a1a",
-                      border: "1px solid #444",
-                      borderRadius: "8px",
-                      marginTop: "10px",
-                      maxHeight: "300px",
-                      overflowY: "auto",
-                      zIndex: 50,
-                      boxShadow: "0 8px 32px rgba(0, 0, 0, 0.3)",
-                    }}
-                  >
+                {/* SEARCH RESULTS */}
+                {showSearchResults && searchQuery && (
+                  <div className="absolute top-full left-0 w-72 bg-black border border-gray-700 rounded mt-2 max-h-60 overflow-y-auto z-50">
                     {searchResults.length > 0 ? (
                       searchResults.map((slot) => (
                         <div
                           key={slot.id}
                           onClick={() => handleSlotSelect(slot)}
-                          style={{
-                            padding: "12px 16px",
-                            borderBottom: "1px solid #333",
-                            cursor: "pointer",
-                            transition: "background-color 0.2s",
-                          }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.backgroundColor = "#333";
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.backgroundColor =
-                              "transparent";
-                          }}
+                          className="p-3 hover:bg-gray-800 cursor-pointer"
                         >
-                          <div
-                            style={{ fontWeight: "600", marginBottom: "4px" }}
-                          >
-                            {slot.slotTitle}
-                          </div>
-                          <div style={{ fontSize: "12px", color: "#aaa" }}>
+                          <div className="font-semibold">{slot.slotTitle}</div>
+
+                          <div className="text-xs text-gray-400">
                             {slot.description}
                           </div>
-                          {slot.price && (
-                            <div
-                              style={{
-                                fontSize: "12px",
-                                color: "#4ade80",
-                                marginTop: "4px",
-                              }}
-                            >
-                              ₹{parseFloat(slot.price).toLocaleString()}
-                            </div>
-                          )}
                         </div>
                       ))
                     ) : (
-                      <div
-                        style={{
-                          padding: "12px 16px",
-                          color: "#888",
-                          textAlign: "center",
-                        }}
-                      >
-                        No slots found
-                      </div>
+                      <div className="p-3 text-gray-400">No slots found</div>
                     )}
                   </div>
                 )}
@@ -299,15 +247,16 @@ const NavBar = () => {
             )}
           </div>
 
-          <Link to={"/TicketPage"}>
-            <button className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-lg font-semibold transition">
+          {/* GET TICKETS */}
+          <Link to="/TicketPage">
+            <button className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-lg font-semibold">
               <FaTicket /> GET TICKETS
             </button>
           </Link>
 
-          {/* Mobile Hamburger */}
+          {/* MOBILE MENU */}
           <button
-            className="md:hidden ml-2"
+            className="md:hidden"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? <FaXmark /> : <FaBars />}
@@ -315,83 +264,40 @@ const NavBar = () => {
         </div>
       </div>
 
-      {/* ---------- Mobile Menu ---------- */}
+      {/* ---------- MOBILE MENU ---------- */}
       {mobileMenuOpen && (
         <nav className="md:hidden flex flex-col gap-2 mt-4 text-sm font-medium">
-          <a href="#" className="block px-4 py-2 hover:bg-gray-800 rounded">
+          <Link to="/" className="block px-4 py-2 hover:bg-gray-800 rounded">
             HOME
-          </a>
+          </Link>
 
-          {/* Mobile Events */}
-          <div className="block">
-            <button
-              className="w-full flex justify-between items-center px-4 py-2 hover:bg-gray-800 rounded"
-              onClick={() => setMobileEventsOpen(!mobileEventsOpen)}
-            >
-              EVENTS <FaChevronDown />
-            </button>
-            {mobileEventsOpen && (
-              <div className="pl-4 flex flex-col gap-1 mt-1">
-                <a
-                  href="#"
-                  className="block px-4 py-2 hover:bg-gray-700 rounded"
-                >
-                  RC Drift Battle
-                </a>
-                <a
-                  href="#"
-                  className="block px-4 py-2 hover:bg-gray-700 rounded"
-                >
-                  RC Off-road Rally
-                </a>
-                <a
-                  href="#"
-                  className="block px-4 py-2 hover:bg-gray-700 rounded"
-                >
-                  RC Speed Run Championship
-                </a>
-              </div>
-            )}
-          </div>
+          <Link
+            to="/events"
+            className="block px-4 py-2 hover:bg-gray-800 rounded"
+          >
+            EVENTS
+          </Link>
 
-          <a href="#" className="block px-4 py-2 hover:bg-gray-800 rounded">
+          <Link
+            to="/rc-experience"
+            className="block px-4 py-2 hover:bg-gray-800 rounded"
+          >
             RC EXPERIENCE
-          </a>
-          <a href="#" className="block px-4 py-2 hover:bg-gray-800 rounded">
-            STORE
-          </a>
+          </Link>
 
-          {/* Mobile More */}
-          <div className="block">
-            <button
-              className="w-full flex justify-between items-center px-4 py-2 hover:bg-gray-800 rounded"
-              onClick={() => setMobileMoreOpen(!mobileMoreOpen)}
-            >
-              MORE <FaChevronDown />
-            </button>
-            {mobileMoreOpen && (
-              <div className="pl-4 flex flex-col gap-1 mt-1">
-                <a
-                  href="#"
-                  className="block px-4 py-2 hover:bg-gray-700 rounded"
-                >
-                  About
-                </a>
-                <a
-                  href="#"
-                  className="block px-4 py-2 hover:bg-gray-700 rounded"
-                >
-                  Contact
-                </a>
-                <a
-                  href="#"
-                  className="block px-4 py-2 hover:bg-gray-700 rounded"
-                >
-                  Blog
-                </a>
-              </div>
-            )}
-          </div>
+          <Link
+            to="/about"
+            className="block px-4 py-2 hover:bg-gray-800 rounded"
+          >
+            ABOUT
+          </Link>
+
+          <Link
+            to="/contact"
+            className="block px-4 py-2 hover:bg-gray-800 rounded"
+          >
+            CONTACT
+          </Link>
         </nav>
       )}
     </header>

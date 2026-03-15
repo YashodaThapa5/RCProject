@@ -40,16 +40,43 @@ const AdminNavBar = () => {
               to="/"
               className="flex items-center gap-2 text-sm hover:text-blue-400 font-semibold px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 transition"
             >
-              <FaHouse />
-              Home
+              <FaHouse /> Home
             </Link>
-
+            <Link
+              to="/admin/users"
+              className="text-sm hover:text-blue-400 font-semibold px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 transition"
+            >
+              Users
+            </Link>
+            <Link
+              to="/admin/events"
+              className="text-sm hover:text-blue-400 font-semibold px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 transition"
+            >
+              Events
+            </Link>
+            <Link
+              to="/admin/bookings"
+              className="text-sm hover:text-blue-400 font-semibold px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 transition"
+            >
+              Bookings
+            </Link>
+            <Link
+              to="/admin/categories"
+              className="text-sm hover:text-blue-400 font-semibold px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 transition"
+            >
+              Categories
+            </Link>
+            <Link
+              to="/admin/slots"
+              className="text-sm hover:text-blue-400 font-semibold px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 transition"
+            >
+              Slots
+            </Link>
             <button
               onClick={handleLogout}
               className="flex items-center gap-2 text-sm hover:text-blue-400 font-semibold px-4 py-2 rounded-lg bg-red-700 hover:bg-red-600 transition"
             >
-              <FaRightFromBracket />
-              Logout
+              <FaRightFromBracket /> Logout
             </button>
           </div>
         </div>

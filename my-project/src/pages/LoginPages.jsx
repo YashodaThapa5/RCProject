@@ -8,6 +8,9 @@ import { getUserRole } from "../utils/tokenUtils";
 import toast from "react-hot-toast";
 
 const LoginPages = () => {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
   const {
     register,
     handleSubmit,
@@ -16,54 +19,61 @@ const LoginPages = () => {
     resolver: yupResolver(loginSchema),
   });
 
-  const navigate = useNavigate();
-  const { login } = useAuth();
-
+  // LOGIN FUNCTION
   const handleLogin = async (data) => {
+    console.log("Form submitted:", data);
+
     try {
       const response = await apiRequest.post("/api/auth/login/", data);
+
+      console.log("API RESPONSE:", response);
+
       const { refresh, access } = response.data;
 
-      // Store tokens and update auth state
+      // save tokens
       login(access, refresh);
 
-      // Check user role and redirect accordingly
       const userRole = getUserRole(access);
 
       toast.success("Login successful!");
 
-      if (userRole === "admin" || userRole === "Admin") {
+      if (userRole && userRole.toLowerCase() === "admin") {
         navigate("/admin");
       } else {
         navigate("/");
       }
     } catch (error) {
-      console.error(error);
-      toast.error(
-        error.response?.data?.message || "Login failed. Please try again.",
-      );
+      console.error("LOGIN ERROR:", error);
+
+      const message =
+        error?.response?.data?.detail || "Invalid username or password";
+
+      toast.error(message);
     }
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-100">
-      <div className="bg-slate-50 shadow-2xl rounded-2xl p-10 w-full max-w-md">
+      <div className="bg-white shadow-2xl rounded-2xl p-10 w-full max-w-md">
         <h2 className="text-3xl font-bold text-slate-800 mb-6 text-center">
           Log In
         </h2>
 
+        {/* FORM */}
         <form onSubmit={handleSubmit(handleLogin)} className="space-y-5">
-          {/* Username */}
+          {/* USERNAME */}
           <div>
             <label className="block mb-1 text-slate-700 font-medium">
               Username
             </label>
+
             <input
-              {...register("username", { required: "Username is required" })}
+              {...register("username")}
               type="text"
               placeholder="john_doe"
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent bg-slate-50"
+              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400"
             />
+
             {errors.username && (
               <p className="text-red-500 text-sm mt-1">
                 {errors.username.message}
@@ -71,17 +81,19 @@ const LoginPages = () => {
             )}
           </div>
 
-          {/* Password */}
+          {/* PASSWORD */}
           <div>
             <label className="block mb-1 text-slate-700 font-medium">
               Password
             </label>
+
             <input
-              {...register("password", { required: "Password is required" })}
+              {...register("password")}
               type="password"
               placeholder="Enter Password"
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent bg-slate-50"
+              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400"
             />
+
             {errors.password && (
               <p className="text-red-500 text-sm mt-1">
                 {errors.password.message}
@@ -89,22 +101,22 @@ const LoginPages = () => {
             )}
           </div>
 
-          {/* Submit Button */}
+          {/* BUTTON */}
           <button
-            disabled={isSubmitting}
             type="submit"
-            className="w-full py-3 mt-3 bg-slate-700 text-white font-semibold rounded-lg hover:bg-slate-800 transition duration-300"
+            disabled={isSubmitting}
+            className="w-full py-3 bg-slate-700 text-white font-semibold rounded-lg hover:bg-slate-800 transition"
           >
             {isSubmitting ? "Logging in..." : "Log In"}
           </button>
         </form>
 
-        {/* Footer */}
+        {/* REGISTER LINK */}
         <p className="text-center text-slate-500 text-sm mt-5">
           Don't have an account?{" "}
           <Link
             to="/register"
-            className="text-slate-700 font-medium cursor-pointer hover:underline"
+            className="text-slate-700 font-medium hover:underline"
           >
             Sign Up
           </Link>

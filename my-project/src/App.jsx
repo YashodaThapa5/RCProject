@@ -12,11 +12,17 @@ import AdminRoute from "./utils/AdminRoute";
 import TicketPage from "./pages/TicketPage";
 import SlotsPage from "./pages/SlotsPage";
 import AdminPage from "./pages/AdminPage";
+import AdminUsers from "./pages/AdminPages/AdminUsers";
+import AdminEvents from "./pages/AdminPages/AdminEvents";
+import AdminBookings from "./pages/AdminPages/AdminBookings";
+import AdminCategories from "./pages/AdminPages/AdminCategories";
+import AdminSlots from "./pages/AdminPages/AdminSlots";
 import MainLayout from "./utils/MainLayout";
 import RegisterPage from "./pages/Register";
 import LoginPages from "./pages/LoginPages";
 import { AuthProvider } from "./context/AuthContext";
 import { Toaster } from "react-hot-toast";
+import BookingPage from "./pages/BookingPage";
 
 const App = () => {
   return (
@@ -28,6 +34,8 @@ const App = () => {
             <Route path="/" element={<HomePage />} />
             <Route path="/RcExperience" element={<RcExperience />} />
             <Route path="/Events" element={<Events />} />
+            <Route path="/my-bookings" element={<BookingPage />} />
+
             <Route element={<ProtectedRoute />}>
               <Route path="/slots" element={<SlotsPage />} />
             </Route>
@@ -41,6 +49,11 @@ const App = () => {
 
           <Route element={<AdminRoute />}>
             <Route path="/admin" element={<AdminPage />} />
+            <Route path="/admin/users" element={<AdminUsers />} />
+            <Route path="/admin/events" element={<AdminEvents />} />
+            <Route path="/admin/bookings" element={<AdminBookings />} />
+            <Route path="/admin/categories" element={<AdminCategories />} />
+            <Route path="/admin/slots" element={<AdminSlots />} />
           </Route>
 
           {/* error pages */}
