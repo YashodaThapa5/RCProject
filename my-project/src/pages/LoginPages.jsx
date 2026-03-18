@@ -21,39 +21,26 @@ const LoginPages = () => {
 
   // LOGIN FUNCTION
   const handleLogin = async (data) => {
-    console.log("Form submitted:", data);
+  try {
+    const response = await apiRequest.post("/api/auth/login/", data);
+    const { access, refresh } = response.data;
 
-    try {
-      const response = await apiRequest.post("/api/auth/login/", data);
+    const userRole = login(access,refresh);  // now returns role
+    toast.success("Login successful!");
 
-      console.log("API RESPONSE:", response);
-
-      const { refresh, access } = response.data;
-
-      // save tokens
-      login(access, refresh);
-
-      const userRole = getUserRole(access);
-
-      toast.success("Login successful!");
-
-      if (userRole && userRole.toLowerCase() === "admin") {
-        navigate("/admin");
-      } else {
-        navigate("/");
-      }
-    } catch (error) {
-      console.error("LOGIN ERROR:", error);
-
-      const message =
-        error?.response?.data?.detail || "Invalid username or password";
-
-      toast.error(message);
-    }
-  };
+    if (userRole?.toLowerCase() === "admin") {
+     navigate("/admin");
+  } else {
+     navigate("/");
+  }
+  } catch (error) {
+    const message = error?.response?.data?.detail || "Invalid username or password";
+    toast.error(message);
+  }
+};
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-100">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-black via-gray-500 to-black">
       <div className="bg-white shadow-2xl rounded-2xl p-10 w-full max-w-md">
         <h2 className="text-3xl font-bold text-slate-800 mb-6 text-center">
           Log In
@@ -70,7 +57,7 @@ const LoginPages = () => {
             <input
               {...register("username")}
               type="text"
-              placeholder="john_doe"
+              placeholder="Enter Username"
               className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400"
             />
 

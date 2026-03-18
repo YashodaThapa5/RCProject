@@ -29,8 +29,9 @@ export const getUserRole = (token) => {
 
   try {
     const payload = JSON.parse(atob(token.split(".")[1]));
+    console.log(payload)
 
-    return payload.role || payload.user_role || payload.is_staff
+    return payload.role !== "user"
       ? "admin"
       : "user";
   } catch (error) {

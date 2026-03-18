@@ -108,7 +108,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="mt-16 text-center bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-12 border border-blue-500">
+      <div className="mt-16 text-center bg-gradient-to-r from-[#001a33] to-black rounded-2xl p-12 border border-blue-500">
         <h3 className="text-3xl font-bold mb-4">Don't Miss Out! 🎯</h3>
         <p className="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
           Limited slots available for our upcoming events. Book your place now

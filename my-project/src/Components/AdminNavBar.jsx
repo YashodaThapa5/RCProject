@@ -2,7 +2,7 @@ import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaRightFromBracket, FaHouse } from "react-icons/fa6";
 import { useAuth } from "../context/AuthContext";
-import logo from "../assets/logo.svg";
+import logo from "../assets/logo.jpeg";
 
 const AdminNavBar = () => {
   const { logout, user } = useAuth();

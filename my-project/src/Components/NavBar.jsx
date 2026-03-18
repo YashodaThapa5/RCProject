@@ -14,7 +14,7 @@ import {
 } from "react-icons/fa6";
 
 import { useAuth } from "../context/AuthContext";
-import logo from "../assets/logo.svg";
+import logo from "../assets/logo.jpeg";
 
 const NavBar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -47,8 +47,12 @@ const NavBar = () => {
 
       return slots.filter(
         (slot) =>
-          slot.slotTitle?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          slot.description?.toLowerCase().includes(searchQuery.toLowerCase()),
+          slot.slotTitle
+            ?.toLowerCase()
+            .includes(searchQuery.toLowerCase()) ||
+          slot.description
+            ?.toLowerCase()
+            .includes(searchQuery.toLowerCase())
       );
     },
     enabled: searchQuery.trim().length > 0,
@@ -64,13 +68,17 @@ const NavBar = () => {
         setShowSearchResults(false);
       }
 
-      if (profileRef.current && !profileRef.current.contains(event.target)) {
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(event.target)
+      ) {
         setProfileOpen(false);
       }
     };
 
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    return () =>
+      document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const handleSearchClick = () => {
@@ -93,8 +101,10 @@ const NavBar = () => {
 
   return (
     <header className="w-full bg-gradient-to-r from-[#001a33] to-black text-white flex flex-col gap-3 p-4">
+      
       {/* ---------- TOP ROW ---------- */}
       <div className="flex justify-between items-center">
+
         {/* Location */}
         <div className="flex items-center gap-2 text-sm">
           <FaLocationDot className="text-blue-400" />
@@ -114,6 +124,7 @@ const NavBar = () => {
 
             {profileOpen && (
               <div className="absolute right-0 mt-2 w-48 bg-black border border-gray-700 rounded-lg shadow-lg z-50">
+
                 <Link
                   to="/profile"
                   className="block px-4 py-2 hover:bg-gray-800"
@@ -137,6 +148,7 @@ const NavBar = () => {
                   <FaRightFromBracket />
                   Logout
                 </button>
+
               </div>
             )}
           </div>
@@ -153,13 +165,15 @@ const NavBar = () => {
 
       {/* ---------- BOTTOM ROW ---------- */}
       <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+
         {/* LOGO */}
         <Link to="/" className="flex items-center gap-3">
-          <img src={logo} alt="RC Battleground" className="h-12" />
+          <img src={logo} alt="RC Battleground" className="w-20 h-20 rounded-full object-cover" />
         </Link>
 
         {/* DESKTOP NAV */}
         <nav className="hidden md:flex gap-8 text-sm font-medium">
+
           <Link to="/" className="hover:text-blue-400">
             HOME
           </Link>
@@ -179,6 +193,7 @@ const NavBar = () => {
             </button>
 
             <div className="absolute top-full left-0 mt-2 w-48 bg-black text-white rounded shadow-lg opacity-0 invisible group-hover:visible group-hover:opacity-100 transition-all">
+
               <Link to="/about" className="block px-4 py-2 hover:bg-gray-800">
                 About
               </Link>
@@ -190,14 +205,18 @@ const NavBar = () => {
               <Link to="/blog" className="block px-4 py-2 hover:bg-gray-800">
                 Blog
               </Link>
+
             </div>
           </div>
+
         </nav>
 
         {/* SEARCH + TICKETS */}
         <div className="flex items-center gap-4">
+
           {/* SEARCH */}
           <div ref={searchInputRef} className="relative">
+
             {!showInput ? (
               <button
                 onClick={handleSearchClick}
@@ -224,6 +243,7 @@ const NavBar = () => {
                 {/* SEARCH RESULTS */}
                 {showSearchResults && searchQuery && (
                   <div className="absolute top-full left-0 w-72 bg-black border border-gray-700 rounded mt-2 max-h-60 overflow-y-auto z-50">
+
                     {searchResults.length > 0 ? (
                       searchResults.map((slot) => (
                         <div
@@ -231,7 +251,9 @@ const NavBar = () => {
                           onClick={() => handleSlotSelect(slot)}
                           className="p-3 hover:bg-gray-800 cursor-pointer"
                         >
-                          <div className="font-semibold">{slot.slotTitle}</div>
+                          <div className="font-semibold">
+                            {slot.slotTitle}
+                          </div>
 
                           <div className="text-xs text-gray-400">
                             {slot.description}
@@ -239,12 +261,16 @@ const NavBar = () => {
                         </div>
                       ))
                     ) : (
-                      <div className="p-3 text-gray-400">No slots found</div>
+                      <div className="p-3 text-gray-400">
+                        No slots found
+                      </div>
                     )}
+
                   </div>
                 )}
               </div>
             )}
+
           </div>
 
           {/* GET TICKETS */}
@@ -261,13 +287,19 @@ const NavBar = () => {
           >
             {mobileMenuOpen ? <FaXmark /> : <FaBars />}
           </button>
+
         </div>
+
       </div>
 
       {/* ---------- MOBILE MENU ---------- */}
       {mobileMenuOpen && (
         <nav className="md:hidden flex flex-col gap-2 mt-4 text-sm font-medium">
-          <Link to="/" className="block px-4 py-2 hover:bg-gray-800 rounded">
+
+          <Link
+            to="/"
+            className="block px-4 py-2 hover:bg-gray-800 rounded"
+          >
             HOME
           </Link>
 
@@ -298,8 +330,10 @@ const NavBar = () => {
           >
             CONTACT
           </Link>
+
         </nav>
       )}
+
     </header>
   );
 };

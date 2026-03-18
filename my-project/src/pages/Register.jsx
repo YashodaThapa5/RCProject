@@ -55,7 +55,7 @@ const RegisterPage = () => {
                   required: "First name is required",
                 })}
                 type="text"
-                placeholder="John"
+                placeholder="First Name"
                 className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent bg-slate-50"
               />
               {errors.first_name && (
@@ -73,7 +73,7 @@ const RegisterPage = () => {
                   required: "Last name is required",
                 })}
                 type="text"
-                placeholder="Doe"
+                placeholder="Last Name"
                 className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent bg-slate-50"
               />
               {errors.last_name && (
@@ -92,7 +92,7 @@ const RegisterPage = () => {
             <input
               {...register("username", { required: "Username is required" })}
               type="text"
-              placeholder="john_doe"
+              placeholder="Enter Username"
               className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent bg-slate-50"
             />
             {errors.username && (
@@ -110,7 +110,7 @@ const RegisterPage = () => {
             <input
               {...register("email", { required: "Email is required" })}
               type="email"
-              placeholder="john@example.com"
+              placeholder="Enter Email"
               className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent bg-slate-50"
             />
             {errors.email && (

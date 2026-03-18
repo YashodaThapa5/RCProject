@@ -9,7 +9,7 @@ const BookingPage = () => {
   useEffect(() => {
     const fetchBookings = async () => {
       try {
-        const response = await axios.get("/api/bookings/", {
+        const response = await apiRequest.get("/api/bookings/", {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("access_token")}`,
           },
@@ -24,7 +24,7 @@ const BookingPage = () => {
     };
 
     fetchBookings();
-  }, []);
+  }, []);                   
 
   if (loading) return <div>Loading your bookings...</div>;
   if (error) return <div>{error}</div>;

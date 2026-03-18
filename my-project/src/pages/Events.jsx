@@ -1,199 +1,173 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import React, { useState } from "react";
+import toast from "react-hot-toast";
 
 const Events = () => {
   const [selectedCategory, setSelectedCategory] = useState("");
 
-  // fetching events data from backend
+  // Booking states
+  const [selectedDate, setSelectedDate] = useState("");
+  const [selectedTime, setSelectedTime] = useState("");
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [showModal, setShowModal] = useState(false);
+
+  // ================= FETCH EVENTS =================
   const { data: events = [], isLoading: eventsLoading } = useQuery({
     queryKey: ["events"],
     queryFn: async () => {
-      const response = await axios.get("http://127.0.0.1:8000/api/events/");
-      // Handle both array and object responses
-      return Array.isArray(response.data)
-        ? response.data
-        : response.data.results || response.data.data || [];
-    },
-    onError: (error) => {
-      console.error("Error fetching events:", error);
+      const res = await axios.get("http://127.0.0.1:8000/api/events/");
+      return Array.isArray(res.data)
+        ? res.data
+        : res.data.results || res.data.data || [];
     },
   });
 
-  // fetching categories from backend
-  const { data: categories = [], isLoading: categoriesLoading } = useQuery({
+  // ================= FETCH CATEGORIES =================
+  const { data: categories = [] } = useQuery({
     queryKey: ["categories"],
     queryFn: async () => {
-      const response = await axios.get("http://127.0.0.1:8000/api/categories/");
-      // Handle both array and object responses
-      return Array.isArray(response.data)
-        ? response.data
-        : response.data.results || response.data.data || [];
-    },
-    onError: (error) => {
-      console.error("Error fetching categories:", error);
+      const res = await axios.get("http://127.0.0.1:8000/api/categories/");
+      return Array.isArray(res.data)
+        ? res.data
+        : res.data.results || res.data.data || [];
     },
   });
 
-  // Filter events by selected category (handle null categories)
+  // ================= BOOKING MUTATION =================
+  const bookingMutation = useMutation({
+    mutationFn: async (bookingData) => {
+      const res = await axios.post(
+        "http://127.0.0.1:8000/api/bookings/",
+        bookingData
+      );
+      return res.data;
+    },
+    onSuccess: () => {
+      toast.success("Booking successful 🎉");
+      setShowModal(false);
+      setSelectedDate("");
+      setSelectedTime("");
+    },
+    onError: (error) => {
+      console.error(error.response?.data);
+      toast.error("Booking failed ❌");
+    },
+  });
+
+  // ================= HANDLE BOOKING =================
+  const handleSubmitBooking = (e) => {
+    e.preventDefault();
+
+    if (!selectedDate || !selectedTime) {
+      toast.error("Select date and time");
+      return;
+    }
+
+    const bookingData = {
+      event: selectedEvent.id, // ⚠️ match your backend field
+      booking_date: selectedDate,
+      booking_time: selectedTime,
+    };
+
+    bookingMutation.mutate(bookingData);
+  };
+
+  // ================= FILTER =================
   const filteredEvents = selectedCategory
     ? events.filter(
         (event) =>
           event.category?.name === selectedCategory ||
-          event.category === selectedCategory,
+          event.category === selectedCategory
       )
     : events;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-gray-800 to-black text-white">
-      {/* Hero Section */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-800 py-16 px-6">
-        <div className="max-w-7xl mx-auto">
-          <h1 className="text-5xl font-bold mb-4">🎉 RC Events</h1>
-          <p className="text-blue-100 text-lg">
-            Discover and join exciting RC racing events happening near you
-          </p>
-        </div>
+    <div className="min-h-screen bg-black text-white">
+      {/* HERO */}
+      <div className="bg-blue-700 py-12 text-center">
+        <h1 className="text-4xl font-bold">🎉 RC Events</h1>
       </div>
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        {/* Filter Section */}
-        <div className="mb-12 flex flex-col sm:flex-row items-center justify-between gap-6 bg-gray-800 p-6 rounded-lg border border-gray-700">
-          <div>
-            <h2 className="text-2xl font-bold mb-2">Filter Events</h2>
-            <p className="text-gray-400">Browse events by category</p>
-          </div>
+      <div className="max-w-6xl mx-auto p-6">
+        {/* FILTER */}
+        <div className="mb-6 flex gap-4">
+          <select
+            onChange={(e) => setSelectedCategory(e.target.value)}
+            className="bg-gray-800 p-2 rounded"
+          >
+            <option value="">All Categories</option>
+            {categories.map((cat) => (
+              <option key={cat.id}>{cat.name}</option>
+            ))}
+          </select>
+        </div>
 
-          <div className="flex items-center gap-4 w-full sm:w-auto">
-            <label htmlFor="category" className="font-semibold text-gray-300">
-              Category:
-            </label>
-            <select
-              onChange={(e) => setSelectedCategory(e.target.value)}
-              value={selectedCategory}
-              name="category"
-              id="category"
-              disabled={categoriesLoading}
-              className="bg-gray-700 border border-gray-600 text-white px-4 py-2 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
+        {/* EVENTS */}
+        {eventsLoading ? (
+          <p>Loading...</p>
+        ) : (
+          <div className="grid md:grid-cols-3 gap-6">
+            {filteredEvents.map((event) => (
+              <div key={event.id} className="bg-gray-900 p-4 rounded-lg">
+                <h2 className="text-xl font-bold">{event.name}</h2>
+                <p className="text-gray-400">{event.description}</p>
+
+                <button
+                  onClick={() => {
+                    setSelectedEvent(event);
+                    setShowModal(true);
+                  }}
+                  className="mt-4 w-full bg-blue-600 py-2 rounded hover:bg-blue-700"
+                >
+                  Book Now
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* ================= MODAL ================= */}
+      {showModal && selectedEvent && (
+        <div className="fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center">
+          <div className="bg-white text-black p-6 rounded-lg w-80">
+            <h2 className="text-xl font-bold mb-4">
+              Book: {selectedEvent.name}
+            </h2>
+
+            <form onSubmit={handleSubmitBooking}>
+              <input
+                type="date"
+                value={selectedDate}
+                onChange={(e) => setSelectedDate(e.target.value)}
+                className="w-full mb-3 p-2 border"
+              />
+
+              <input
+                type="time"
+                value={selectedTime}
+                onChange={(e) => setSelectedTime(e.target.value)}
+                className="w-full mb-3 p-2 border"
+              />
+
+              <button
+                type="submit"
+                className="w-full bg-blue-600 text-white py-2 rounded"
+              >
+                Confirm Booking
+              </button>
+            </form>
+
+            <button
+              onClick={() => setShowModal(false)}
+              className="mt-3 text-red-500"
             >
-              <option value="">All Categories</option>
-              {categories && categories.length > 0 ? (
-                categories.map((cat) => (
-                  <option key={cat.id} value={cat.name}>
-                    {cat.name}
-                  </option>
-                ))
-              ) : (
-                <option disabled>No categories available</option>
-              )}
-            </select>
+              Cancel
+            </button>
           </div>
         </div>
-
-        {/* Events List */}
-        <div>
-          {eventsLoading ? (
-            <div className="flex justify-center items-center py-20">
-              <div className="text-center">
-                <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
-                <p className="text-gray-400 mt-4">Loading events...</p>
-              </div>
-            </div>
-          ) : filteredEvents && filteredEvents.length > 0 ? (
-            <>
-              <div className="mb-6 flex items-center justify-between">
-                <h2 className="text-2xl font-bold">
-                  {selectedCategory
-                    ? `${selectedCategory} Events`
-                    : "All Events"}{" "}
-                  <span className="text-blue-400">
-                    ({filteredEvents.length})
-                  </span>
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {filteredEvents.map((event) => (
-                  <div
-                    key={event.id}
-                    className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl overflow-hidden border border-gray-700 hover:border-blue-500 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/20 transform hover:-translate-y-2"
-                  >
-                    {/* Event Image */}
-                    <div className="relative h-48 bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center overflow-hidden">
-                      <div className="text-6xl opacity-40">🏎️</div>
-                      {event.image && (
-                        <img
-                          src={event.image}
-                          alt={event.name}
-                          className="w-full h-full object-cover"
-                        />
-                      )}
-                      <div className="absolute top-4 right-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                        {event.category || "RC Event"}
-                      </div>
-                    </div>
-
-                    {/* Event Details */}
-                    <div className="p-6">
-                      <h3 className="text-xl font-bold mb-2 line-clamp-2">
-                        {event.name}
-                      </h3>
-
-                      <p className="text-gray-400 text-sm mb-4 line-clamp-2">
-                        {event.description}
-                      </p>
-
-                      {/* Event Info */}
-                      <div className="space-y-2 mb-6 text-sm text-gray-300">
-                        {event.event_date && (
-                          <div className="flex items-center gap-2">
-                            <span className="text-blue-400">📅</span>
-                            <span>
-                              {new Date(event.event_date).toLocaleDateString()}
-                            </span>
-                          </div>
-                        )}
-                        {event.event_seats && (
-                          <div className="flex items-center gap-2">
-                            <span className="text-blue-400">🪑</span>
-                            <span>{event.event_seats} seats available</span>
-                          </div>
-                        )}
-                        {event.price && (
-                          <div className="flex items-center gap-2">
-                            <span className="text-green-400">💰</span>
-                            <span>
-                              ₹{parseFloat(event.price).toLocaleString()}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Button */}
-                      <button className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-3 px-4 rounded-lg transition-all duration-200 transform hover:scale-105">
-                        View Details
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </>
-          ) : (
-            <div className="flex justify-center items-center py-20">
-              <div className="text-center">
-                <p className="text-6xl mb-4">🔍</p>
-                <p className="text-xl text-gray-300 mb-2">No events found</p>
-                <p className="text-gray-400">
-                  {selectedCategory
-                    ? `No events in the ${selectedCategory} category`
-                    : "Check back later for upcoming events"}
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
+      )}
     </div>
   );
 };

@@ -25,27 +25,27 @@ export const AuthProvider = ({ children }) => {
     return token ? getUserRole(token) : null;
   });
 
-  const login = (accessToken, refreshToken, userData = null) => {
-    localStorage.setItem("accessToken", accessToken);
-    localStorage.setItem("refreshToken", refreshToken);
+const login = (accessToken, refreshToken, userData = null) => {
+  localStorage.setItem("accessToken", accessToken);
+  localStorage.setItem("refreshToken", refreshToken);
 
-    // Safely extract role
-    let userRole = null;
+  let userRole = null;
+  try {
+    userRole = getUserRole(accessToken);
+  } catch (error) {
+    console.error("Role extraction failed:", error);
+  }
 
-    try {
-      userRole = getUserRole(accessToken);
-    } catch (error) {
-      console.error("Role extraction failed:", error);
-    }
+  setRole(userRole);
+  setIsAuthenticated(true);
 
-    setRole(userRole);
-    setIsAuthenticated(true);
+  if (userData) {
+    setUser(userData);
+    localStorage.setItem("user", JSON.stringify(userData));
+  }
 
-    if (userData) {
-      setUser(userData);
-      localStorage.setItem("user", JSON.stringify(userData));
-    }
-  };
+  return userRole;  
+};
 
   const logout = () => {
     localStorage.removeItem("accessToken");

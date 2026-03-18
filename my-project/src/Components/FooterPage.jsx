@@ -34,6 +34,23 @@ const FooterPage = () => {
             <li>
               <a href="#" className="hover:text-blue-400">
                 Contact Us
+                <div className="space-y-2">
+  {/* Phone Number */}
+  <a
+    href="tel:+9779800000000"
+    className="block hover:text-blue-400"
+  >
+    📞 +977-9800000000
+  </a>
+
+  {/* Email */}
+  <a
+    href="mailto:example@gmail.com"
+    className="block hover:text-blue-400"
+  >
+    📧 example@gmail.com
+  </a>
+</div>
               </a>
             </li>
           </ul>

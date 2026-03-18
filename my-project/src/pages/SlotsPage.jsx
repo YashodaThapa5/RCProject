@@ -83,17 +83,16 @@ const SlotsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-gray-800 to-black text-white">
+    <div className="min-h-screen bg-gradient-to-r from-[#001a33] to-black text-white">
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-purple-600 to-purple-800 py-16 px-6">
-        <div className="max-w-7xl mx-auto">
-          <h1 className="text-5xl font-bold mb-4">🎫 Slot Booking</h1>
-          <p className="text-purple-100 text-lg">
-            Reserve your spot for exclusive RC racing events
-          </p>
-        </div>
-      </div>
-
+      <div className="bg-gradient-to-r from-[#001a33] to-purple-300 py-16 px-6">
+  <div className="max-w-7xl mx-auto text-center">
+    <h1 className="text-5xl font-bold mb-4">🎟️ BOOK YOUR SLOT</h1>
+    <p className="text-purple-100 text-lg">
+      Reserve your spot for exclusive RC racing events
+    </p>
+  </div>
+</div>
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-6 py-16">
         {/* Slots List */}
@@ -121,7 +120,7 @@ const SlotsPage = () => {
                     className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl overflow-hidden border border-gray-700 hover:border-purple-500 transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/20 transform hover:-translate-y-2"
                   >
                     {/* Slot Header */}
-                    <div className="relative h-32 bg-gradient-to-br from-purple-600 to-indigo-600 flex items-center justify-center overflow-hidden">
+                    <div className="relative h-32 bg-gradient-to-br from-[#001a33] to-indigo-300 flex items-center justify-center overflow-hidden">
                       <div className="text-5xl opacity-40">🏁</div>
                       <div className="absolute top-4 right-4 bg-purple-600 text-white px-3 py-1 rounded-full text-xs font-semibold">
                         Slot #{slot.id}
