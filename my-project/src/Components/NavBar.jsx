@@ -188,13 +188,13 @@ const NavBar = () => {
 
           {/* MORE */}
           <div className="relative group">
-            <button className="flex items-center gap-1 hover:text-blue-400">
-              MORE <FaChevronDown className="mt-1" />
+            <button className="flex justify-center items-center gap-1 hover:text-blue-400">
+              MORE <FaChevronDown className="" />
             </button>
 
             <div className="absolute top-full left-0 mt-2 w-48 bg-black text-white rounded shadow-lg opacity-0 invisible group-hover:visible group-hover:opacity-100 transition-all">
 
-              <Link to="/about" className="block px-4 py-2 hover:bg-gray-800">
+              <Link to="#" className="block px-4 py-2 hover:bg-gray-800">
                 About
               </Link>
 
@@ -202,7 +202,7 @@ const NavBar = () => {
                 Contact
               </Link>
 
-              <Link to="/blog" className="block px-4 py-2 hover:bg-gray-800">
+              <Link to="#" className="block px-4 py-2 hover:bg-gray-800">
                 Blog
               </Link>
 

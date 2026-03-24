@@ -41,7 +41,9 @@ export default function HomePage() {
               High-speed drifting competition
             </p>
             <button className="bg-blue-600 px-4 py-2 rounded-lg text-sm hover:bg-blue-700">
-              View Details
+              <a href="/events" className="text-white">
+                View Details
+              </a>
             </button>
           </div>
 
@@ -55,7 +57,9 @@ export default function HomePage() {
               Compete for the grand trophy
             </p>
             <button className="bg-blue-600 px-4 py-2 rounded-lg text-sm hover:bg-blue-700">
-              View Details
+              <a href="/events" className="text-white">
+                View Details
+              </a>
             </button>
           </div>
 
@@ -67,7 +71,9 @@ export default function HomePage() {
             <h3 className="text-xl font-bold mb-2">Construction Challenge</h3>
             <p className="text-gray-400 mb-4 text-sm">Test your RC skills</p>
             <button className="bg-blue-600 px-4 py-2 rounded-lg text-sm hover:bg-blue-700">
-              View Details
+              <a href="/events" className="text-white">
+                View Details
+              </a>
             </button>
           </div>
         </div>

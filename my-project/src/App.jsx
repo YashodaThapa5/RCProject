@@ -23,6 +23,7 @@ import LoginPages from "./pages/LoginPages";
 import { AuthProvider } from "./context/AuthContext";
 import { Toaster } from "react-hot-toast";
 import BookingPage from "./pages/BookingPage";
+import ContactPage from "./pages/ContactPage";
 
 const App = () => {
   return (
@@ -35,6 +36,8 @@ const App = () => {
             <Route path="/RcExperience" element={<RcExperience />} />
             <Route path="/Events" element={<Events />} />
             <Route path="/my-bookings" element={<BookingPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/TicketPage" element={<TicketPage />} />
 
             <Route element={<ProtectedRoute />}>
               <Route path="/slots" element={<SlotsPage />} />
@@ -43,9 +46,7 @@ const App = () => {
           <Route path="/login" element={<LoginPages />} />
           <Route path="/register" element={<RegisterPage />} />
 
-          <Route element={<ProtectedRoute />}>
-            <Route path="/TicketPage" element={<TicketPage />} />
-          </Route>
+          <Route element={<ProtectedRoute />}></Route>
 
           <Route element={<AdminRoute />}>
             <Route path="/admin" element={<AdminPage />} />

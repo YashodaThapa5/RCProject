@@ -46,19 +46,19 @@ const AdminPage = () => {
           <div className="grid md:grid-cols-4 gap-6 mb-12">
             <div className="bg-slate-700 rounded-lg p-6 border border-slate-600">
               <p className="text-slate-400 text-sm mb-2">Total Users</p>
-              <p className="text-3xl font-bold">1,234</p>
+              <p className="text-3xl font-bold">10</p>
             </div>
             <div className="bg-slate-700 rounded-lg p-6 border border-slate-600">
               <p className="text-slate-400 text-sm mb-2">Active Events</p>
-              <p className="text-3xl font-bold">12</p>
+              <p className="text-3xl font-bold">3</p>
             </div>
             <div className="bg-slate-700 rounded-lg p-6 border border-slate-600">
               <p className="text-slate-400 text-sm mb-2">Total Revenue</p>
-              <p className="text-3xl font-bold">₹45,678</p>
+              <p className="text-3xl font-bold">₹4500</p>
             </div>
             <div className="bg-slate-700 rounded-lg p-6 border border-slate-600">
               <p className="text-slate-400 text-sm mb-2">Registrations</p>
-              <p className="text-3xl font-bold">234</p>
+              <p className="text-3xl font-bold">10</p>
             </div>
           </div>
 

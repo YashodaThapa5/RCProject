@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { apiRequest } from "../utils/apiRequest";
 
 const BookingPage = () => {
   const [bookings, setBookings] = useState([]);
@@ -9,11 +10,7 @@ const BookingPage = () => {
   useEffect(() => {
     const fetchBookings = async () => {
       try {
-        const response = await apiRequest.get("/api/bookings/", {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("access_token")}`,
-          },
-        });
+        const response = await apiRequest.get("/api/bookings/");
         console.log(response.data); // check this
         setBookings(response.data.results || []); // <- fix here
         setLoading(false);
@@ -24,7 +21,7 @@ const BookingPage = () => {
     };
 
     fetchBookings();
-  }, []);                   
+  }, []);
 
   if (loading) return <div>Loading your bookings...</div>;
   if (error) return <div>{error}</div>;

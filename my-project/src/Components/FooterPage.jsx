@@ -1,5 +1,4 @@
-import React from "react";
-import { FaTiktok, FaInstagram, FaFacebook, FaYoutube } from "react-icons/fa6";
+import { FaFacebook, FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa6";
 
 const FooterPage = () => {
   return (
@@ -22,35 +21,13 @@ const FooterPage = () => {
           <h2 className="text-lg font-semibold mb-3">Quick Links</h2>
           <ul className="space-y-2 text-gray-300">
             <li>
-              <a href="#" className="hover:text-blue-400">
+              <a href="/" className="hover:text-blue-400">
                 Home
               </a>
             </li>
             <li>
-              <a href="#" className="hover:text-blue-400">
-                Gallery
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-blue-400">
+              <a href="/contact" className="hover:text-purple-600">
                 Contact Us
-                <div className="space-y-2">
-  {/* Phone Number */}
-  <a
-    href="tel:+9779800000000"
-    className="block hover:text-blue-400"
-  >
-    📞 +977-9800000000
-  </a>
-
-  {/* Email */}
-  <a
-    href="mailto:example@gmail.com"
-    className="block hover:text-blue-400"
-  >
-    📧 example@gmail.com
-  </a>
-</div>
               </a>
             </li>
           </ul>
